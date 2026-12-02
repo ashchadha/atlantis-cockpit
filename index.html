@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlantis Cockpit</title>
+<meta name="description" content="Risk cockpit prototype: synthetic strategy panels and live public market data from FRED and the RBA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<style>
+:root{
+  --color-bg:#f3f5f8;--color-panel:#ffffff;--color-fg:#18202b;--color-fg-muted:#5a6573;--color-border-line:#d7dde5;
+  --color-ok:#1f7a4d;--color-warn:#b8560c;--color-bad:#b3261e;
+  --series-1:#2457c5;--series-2:#0f8a83;--series-3:#16365f;--series-4:#b4c6ef;
+  --cds-chart-status-critical:#b3261e;--cds-chart-reference:#5a6573;--cds-chart-axis:#aeb7c3;--cds-chart-grid:#e6eaf0;
+  --cds-text-secondary:#5a6573;--cds-surface-popover:#ffffff;--cds-border:#d7dde5;--cds-shadow-popover:0 4px 14px rgba(20,30,45,.14);
+  --font-anthropic-sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--font-anthropic-serif:"Source Serif 4",Georgia,serif;
+  --cds-font-size-caption:.8125rem;--cds-font-size-body:.9375rem;--cds-font-size-heading:1.125rem;--cds-font-size-title:1.75rem;--cds-font-weight-medium:600;
+  --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:16px;--cds-gap-lg:24px;--cds-gap-xl:32px;--cds-pad-lg:18px;--cds-radius:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --color-bg:#0f141b;--color-panel:#171e28;--color-fg:#e7ecf2;--color-fg-muted:#9aa6b4;--color-border-line:#2a3441;
+  --color-ok:#4cc38a;--color-warn:#f0954a;--color-bad:#f26d63;
+  --series-1:#6f9cf5;--series-2:#3cc2b8;--series-3:#3d6fd9;--series-4:#33507f;
+  --cds-chart-status-critical:#f26d63;--cds-chart-reference:#9aa6b4;--cds-chart-axis:#3c4757;--cds-chart-grid:#222b37;
+  --cds-text-secondary:#9aa6b4;--cds-surface-popover:#1d2632;--cds-border:#2a3441;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --color-bg:#0f141b;--color-panel:#171e28;--color-fg:#e7ecf2;--color-fg-muted:#9aa6b4;--color-border-line:#2a3441;
+  --color-ok:#4cc38a;--color-warn:#f0954a;--color-bad:#f26d63;
+  --series-1:#6f9cf5;--series-2:#3cc2b8;--series-3:#3d6fd9;--series-4:#33507f;
+  --cds-chart-status-critical:#f26d63;--cds-chart-reference:#9aa6b4;--cds-chart-axis:#3c4757;--cds-chart-grid:#222b37;
+  --cds-text-secondary:#9aa6b4;--cds-surface-popover:#1d2632;--cds-border:#2a3441;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);line-height:1.45}
+.wrap{max-width:1392px;margin:0 auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.dash-skeleton{position:relative;color:transparent!important}
+.dash-skeleton>*{visibility:hidden}
+.dash-skeleton::after{content:"";position:absolute;inset:0;border-radius:6px;background:var(--color-border-line);opacity:.5}
+span.dash-skeleton,b.dash-skeleton{display:inline-block;min-width:3em;min-height:1em}
+.foot{margin-top:24px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.foot a{color:inherit}
+
+
+.atl{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.atl-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--cds-gap-sm)}
+.atl-title{margin:0;font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title)}
+.atl-meta{display:flex;gap:var(--cds-gap-sm);align-items:center;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.atl-pill{padding:2px 8px;border:1px dashed var(--color-fg-muted);border-radius:999px}
+.atl-lede{margin:0;max-width:70ch;color:var(--color-fg)}
+.atl-note{margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.atl-grid{display:grid;gap:var(--cds-gap-md)}
+.atl-g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}
+.atl-g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.atl-g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.atl-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0}
+.atl-card h2{margin:0;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.atl-label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.atl-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.atl-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.atl-chart{position:relative;min-height:64px}
+.atl-gauge{position:relative;min-height:96px}
+.atl-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:4px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2;font-variant-numeric:tabular-nums}
+.atl-tip span{color:var(--cds-text-secondary)}
+.atl-stack{display:flex;height:32px;border-radius:6px;overflow:hidden;min-height:32px}
+.atl-legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:var(--cds-font-size-caption);min-height:60px}
+.atl-legend li{display:flex;align-items:center;gap:8px}
+.atl-legend .sw{width:12px;height:12px;border-radius:3px;flex:none}
+.atl-legend .nm{flex:1}
+.atl-legend b{font-variant-numeric:tabular-nums}
+.atl-row{display:flex;align-items:center;gap:var(--cds-gap-md);flex-wrap:wrap}
+.atl-donut{width:140px;min-height:140px;flex:none}
+.atl-scale{position:relative;height:14px;border-radius:7px;background:var(--color-border-line)}
+.atl-scale i{position:absolute;top:-6px;width:4px;height:26px;margin-left:-2px;border-radius:2px;background:var(--color-fg)}
+.atl-ends{display:flex;justify-content:space-between;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.atl-corr{display:grid;grid-template-columns:minmax(80px,auto) repeat(4,minmax(0,1fr));gap:4px;font-size:var(--cds-font-size-caption);min-height:200px}
+.atl-corr .h{color:var(--color-fg-muted);text-align:center;align-self:end}
+.atl-corr .r{color:var(--color-fg-muted);display:flex;align-items:center}
+.atl-corr .c{display:flex;align-items:center;justify-content:center;height:40px;border-radius:4px;font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.atl-limits{display:flex;flex-direction:column;gap:10px;min-height:200px}
+.atl-lim{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption)}
+.atl-lim .t{display:flex;justify-content:space-between}
+.atl-lim .bar{height:8px;border-radius:4px;background:var(--color-border-line)}
+.atl-lim .bar div{height:8px;border-radius:4px}
+.atl-price{min-height:180px}
+.atl-price text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.atl-price .domain,.atl-price .tick line{stroke:var(--cds-chart-axis)}
+.atl-tablewrap{overflow-x:auto;min-width:0}
+.atl-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.atl-table th,.atl-table td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:left;white-space:nowrap}
+.atl-table th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.atl-table .n{text-align:right}
+.atl-fail{font-size:var(--cds-font-size-caption);color:var(--color-bad)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+(function(){
+  const files = {snapshot:['data/dummy_snapshot.json','json'], series:['data/dummy_series.json','json'],
+                 bbg:['data/dummy_bbg_history.csv','csv'], public:['data/public_market.csv','csv']};
+  const state = {}, calcs = {}, draws = [];
+  for (const k in files) state[k] = {status:'loading', data:[]};
+  const colors = ['var(--series-1)','var(--series-2)','var(--series-3)','var(--series-4)'];
+  function data(id){ if (calcs[id]) return calcs[id].state; return state[id] || {status:'missing', data:[]}; }
+  function calc(id, spec){ calcs[id] = {spec, state:{status:'loading', data:null}}; }
+  function runCalcs(){
+    for (const id in calcs){
+      const c = calcs[id], ins = c.spec.inputs.map(data);
+      if (ins.some(s => s.status === 'error')) c.state = {status:'error', data:null};
+      else if (ins.every(s => s.status === 'ok')){
+        try { c.state = {status:'ok', data:c.spec.fn(...ins.map(s => s.data))}; }
+        catch (e){ console.error(id, e); c.state = {status:'error', data:null}; }
+      }
+    }
+  }
+  function redraw(){
+    runCalcs();
+    for (const [name, fn] of draws)
+      document.querySelectorAll('[data-draw="' + name + '"]').forEach(el => { try { fn(el); } catch (e){ console.error(name, e); } });
+  }
+  async function load(id, spec){
+    try {
+      const r = await fetch(spec[0], {cache:'no-cache'});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const t = await r.text();
+      let rows;
+      if (spec[1] === 'csv') rows = d3.csvParse(t);
+      else { const j = JSON.parse(t); rows = j.rows || j; }
+      state[id] = {status:'ok', data:rows};
+    } catch (e){ console.error(id, e); state[id] = {status:'error', data:[]}; }
+    redraw();
+  }
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(redraw, 150); });
+  window.dash = {data, calc, colors, draw:(n, fn) => draws.push([n, fn]),
+                 start(){ redraw(); for (const id in files) load(id, files[id]); }};
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+<div class="atl">
+  <div class="atl-top">
+    <h1 class="atl-title" id="cockpit">Atlantis Cockpit</h1>
+    <span class="atl-meta">As of <span data-draw="asof" class="dash-skeleton">—</span> close · TY1 <span class="atl-pill">Sample data</span></span>
+  </div>
+  <p class="atl-lede" id="takeaway">Forecast volatility is <b data-draw="tVol" data-source="snapshot" data-field="value" data-where="panel=kpi&amp;item=vol_forecast">—</b> against a <b data-draw="tTarget" data-source="snapshot" data-field="ref" data-where="panel=kpi&amp;item=vol_forecast">—</b> target. Risk limits above the 75% warning level: <b data-draw="tWarn" data-source="warn_count">—</b>.</p>
+  <p class="atl-note">Every figure is worked out from synthetic market data laid out like a Bloomberg Data License file. None of it is Bloomberg data, a model output or a test result.</p>
+
+  <div class="atl-grid atl-g4">
+    <section class="atl-card" id="vol-card">
+      <span class="atl-label">Portfolio volatility (forecast, annualised)</span>
+      <div class="atl-gauge dash-skeleton" data-draw="volGauge" data-source="snapshot"></div>
+      <span class="atl-sub">Forecast <b data-draw="vol" data-source="snapshot" data-field="value" data-where="panel=kpi&amp;item=vol_forecast">—</b> · target <span data-draw="volTarget" data-source="snapshot" data-field="ref" data-where="panel=kpi&amp;item=vol_forecast">—</span> · scaling <span data-draw="scaling" data-source="snapshot" data-field="value" data-where="panel=kpi&amp;item=scaling">—</span></span>
+      <div class="atl-chart dash-skeleton" data-draw="volSpark" data-source="series"></div>
+      <span class="atl-sub">Last 90 sessions</span>
+    </section>
+    <section class="atl-card" id="dd-card">
+      <span class="atl-label">Drawdown from peak</span>
+      <span class="atl-big" data-draw="dd" data-source="snapshot" data-field="value" data-where="panel=kpi&amp;item=drawdown">—</span>
+      <div class="atl-chart dash-skeleton" data-draw="ddSpark" data-source="series"></div>
+      <span class="atl-sub">Limit <span data-draw="ddLimit" data-source="snapshot" data-field="ref" data-where="panel=kpi&amp;item=drawdown">—</span> · <span data-draw="ddUsed" data-source="snapshot" data-field="value" data-where="panel=limit&amp;item=Drawdown">—</span> used · last 90 sessions</span>
+    </section>
+    <section class="atl-card" id="var-card">
+      <span class="atl-label">1-day VaR (95%)</span>
+      <span class="atl-big" data-draw="var" data-source="snapshot" data-field="value" data-where="panel=kpi&amp;item=var95">—</span>
+      <div class="atl-chart dash-skeleton" data-draw="varSpark" data-source="series"></div>
+      <span class="atl-sub">Limit <span data-draw="varLimit" data-source="snapshot" data-field="ref" data-where="panel=kpi&amp;item=var95">—</span> (dashed) · <span data-draw="varUsed" data-source="snapshot" data-field="value" data-where="panel=limit&amp;item=VaR">—</span> used</span>
+    </section>
+    <section class="atl-card" id="sharpe-card">
+      <span class="atl-label">Net Sharpe (out of sample, rolling 1 year)</span>
+      <span class="atl-big" data-draw="sharpe" data-source="snapshot" data-field="value" data-where="panel=kpi&amp;item=sharpe_oos">—</span>
+      <div class="atl-chart dash-skeleton" data-draw="sharpeBars" data-source="series"></div>
+      <span class="atl-sub">Newey–West t <span data-draw="nwt" data-source="snapshot" data-field="value" data-where="panel=kpi&amp;item=nw_t">—</span> · after costs</span>
+    </section>
+  </div>
+
+  <div class="atl-grid atl-g3">
+    <section class="atl-card" id="regimes">
+      <h2>Regime probabilities (next month)</h2>
+      <div class="atl-stack dash-skeleton" data-draw="regimeBar" data-source="snapshot"></div>
+      <ul class="atl-legend" data-draw="regimeList" data-source="snapshot"></ul>
+      <span class="atl-note">Model to be confirmed in the v3 regime design.</span>
+    </section>
+    <section class="atl-card" id="budget">
+      <h2>Strategy risk budget</h2>
+      <div class="atl-row">
+        <div class="atl-donut dash-skeleton" data-draw="donut" data-source="snapshot"></div>
+        <ul class="atl-legend" style="flex:1;min-width:140px" data-draw="budgetList" data-source="snapshot"></ul>
+      </div>
+    </section>
+    <section class="atl-card" id="signal">
+      <h2>Combined TY1 signal</h2>
+      <span class="atl-big"><span data-draw="combined" data-source="combined">—</span> <span class="atl-sub" data-draw="combinedWord">—</span></span>
+      <div class="atl-scale" data-draw="signalMarker" data-source="combined"></div>
+      <div class="atl-ends"><span>-1 short</span><span>0</span><span>+1 long</span></div>
+      <ul class="atl-legend" data-draw="signalList" data-source="snapshot"></ul>
+    </section>
+  </div>
+
+  <div class="atl-grid atl-g2">
+    <section class="atl-card" id="correlation">
+      <h2>Sleeve correlation (250 sessions)</h2>
+      <div class="atl-corr dash-skeleton" data-draw="corr" data-source="snapshot"></div>
+      <span class="atl-note">Blue is positive, orange is negative; darker is stronger.</span>
+    </section>
+    <section class="atl-card" id="limits">
+      <h2>Risk limit utilisation</h2>
+      <div class="atl-limits dash-skeleton" data-draw="limits" data-source="snapshot"></div>
+      <span class="atl-note">Orange means above the 75% warning level.</span>
+    </section>
+  </div>
+
+  <section class="atl-card" id="public">
+    <h2>Public market data</h2>
+    <p class="atl-note">Real data from FRED (St. Louis Fed) and the RBA, refreshed each morning. As of <span data-draw="pubAsof" class="dash-skeleton">—</span>. It feeds none of the panels above.</p>
+    <div class="atl-chart atl-price dash-skeleton" data-draw="yieldChart" data-source="public"></div>
+    <ul class="atl-legend" style="flex-direction:row;flex-wrap:wrap;min-height:0;gap:16px">
+      <li><span class="sw" data-draw="swUS"></span><span>US 10-year Treasury (DGS10)</span></li>
+      <li><span class="sw" data-draw="swAU"></span><span>AU 10-year government (RBA F2)</span></li>
+    </ul>
+    <div class="atl-tablewrap">
+      <table class="atl-table" data-source="public_latest" data-row-key="series_id">
+        <thead><tr>
+          <th data-field="name">Series</th><th data-field="series_id">ID</th><th data-field="source">Source</th><th data-field="date">Date</th><th data-field="value" class="n">Latest</th><th data-field="chg_1w" class="n">Change, 1 week</th><th data-field="unit">Unit</th>
+        </tr></thead>
+        <tbody data-draw="publicRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="atl-card" id="market">
+    <h2>Futures and market inputs (synthetic)</h2>
+    <p class="atl-note">Synthetic rows in the column layout of a Bloomberg Data License history file, so a real pull can replace them without changing the page. Not Bloomberg data.</p>
+    <div class="atl-chart atl-price dash-skeleton" data-draw="tyChart" data-source="bbg"></div>
+    <span class="atl-sub">TY1 Comdty, last price, every session in the file</span>
+    <div class="atl-tablewrap">
+      <table class="atl-table" data-source="latest" data-row-key="IDENTIFIER">
+        <thead><tr>
+          <th data-field="IDENTIFIER">Identifier</th><th data-field="DATE">Date</th><th data-field="PX_OPEN" class="n">Open</th><th data-field="PX_HIGH" class="n">High</th><th data-field="PX_LOW" class="n">Low</th><th data-field="PX_LAST" class="n">Last</th><th data-field="CHG" class="n">Change</th><th data-field="FUT_CUR_GEN_TICKER">Contract</th><th data-field="RC" class="n">RC</th>
+        </tr></thead>
+        <tbody data-draw="latestRows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<p class="foot">Public data: <a href="https://fred.stlouisfed.org/">FRED, Federal Reserve Bank of St. Louis</a> and <a href="https://www.rba.gov.au/statistics/tables/">Reserve Bank of Australia, table F2</a>, refreshed each morning. Strategy panels and futures rows are synthetic display data, not Bloomberg data, not a model output and not a test result.</p>
+</div>
+<script>
+const WARN = 75;
+const num = (v) => (v == null || v === '' ? null : +v);
+const parseDay = d3.utcParse('%Y-%m-%d');
+const fmtDay = d3.utcFormat('%-d %b %Y');
+const pct1 = (v) => (v < 0 ? '-' : '') + Math.abs(v).toFixed(1) + '%';
+const usd = (v) => '$' + d3.format(',')(Math.round(v));
+
+dash.calc('combined', {
+  inputs: ['snapshot'],
+  fn: (snapshot) => +snapshot.filter((r) => r.panel === 'signal').reduce((s, r) => s + (+r.value) * (+r.ref), 0).toFixed(2),
+  title: 'Combined TY1 signal',
+  description: 'Each sleeve signal (-1 to +1) times its weight, summed.'
+});
+dash.calc('warn_count', {
+  inputs: ['snapshot'],
+  fn: (snapshot) => snapshot.filter((r) => r.panel === 'limit' && +r.value > 75).length,
+  title: 'Limits above the 75% warning',
+  description: 'Count of risk limits that are more than 75% used.'
+});
+
+dash.calc('latest', {
+  inputs: ['bbg'],
+  fn: (bbg) => {
+    const by = d3.group(bbg, (r) => r.IDENTIFIER), out = [];
+    for (const [id, rows] of by) {
+      const s = rows.slice().sort((a, b) => (a.DATE < b.DATE ? -1 : 1)), a = s[s.length - 1], p = s[s.length - 2];
+      out.push({ IDENTIFIER: id, DATE: a.DATE, PX_OPEN: +a.PX_OPEN, PX_HIGH: +a.PX_HIGH, PX_LOW: +a.PX_LOW, PX_LAST: +a.PX_LAST,
+        CHG: p ? +(+a.PX_LAST - +p.PX_LAST).toFixed(4) : null, FUT_CUR_GEN_TICKER: a.FUT_CUR_GEN_TICKER || '', RC: +a.RC });
+    }
+    return out;
+  },
+  title: 'Latest row per identifier',
+  description: 'The last session for each identifier in the market file, with the change in last price from the session before.'
+});
+
+dash.calc('public_latest', {
+  inputs: ['public'],
+  fn: (pub) => {
+    const out = [];
+    for (const [id, rows] of d3.group(pub, (r) => r.series_id)) {
+      const s = rows.slice().sort((a, b) => (a.date < b.date ? -1 : 1)), a = s[s.length - 1];
+      const wk = new Date(Date.parse(a.date) - 7 * 864e5).toISOString().slice(0, 10);
+      const p = s.filter((r) => r.date <= wk).pop();
+      out.push({ series_id: id, name: a.name, source: a.source, date: a.date, value: +a.value,
+        chg_1w: p ? +(+a.value - +p.value).toFixed(3) : null, unit: a.unit });
+    }
+    return out;
+  },
+  title: 'Latest public values',
+  description: 'The latest value of each public series, and its change from the last value at least 7 days earlier.'
+});
+
+function settle(el, d) { if (d.status !== 'loading') el.classList.remove('dash-skeleton'); }
+function rowsOf(panel) { const d = dash.data('snapshot'); return d.status === 'ok' ? d.data.filter((r) => r.panel === panel) : null; }
+function cell(panel, item, col) {
+  const rows = rowsOf(panel); if (!rows) return null;
+  const r = rows.find((x) => x.item === item); return r ? num(r[col || 'value']) : null;
+}
+function text(name, src, f) {
+  dash.draw(name, (el) => {
+    const d = dash.data(src); settle(el, d);
+    const v = d.status === 'ok' ? f(d.data) : null;
+    el.textContent = v == null ? '—' : v;
+  });
+}
+function failMsg(el, d, what) {
+  el.replaceChildren();
+  if (d.status === 'error') { const p = document.createElement('span'); p.className = 'atl-fail'; p.textContent = 'Could not load ' + what + '.'; el.append(p); }
+  else el.textContent = '—';
+}
+
+text('asof', 'series', (rows) => rows.length ? fmtDay(parseDay(rows[rows.length - 1].date)) : null);
+text('tVol', 'snapshot', () => { const v = cell('kpi', 'vol_forecast'); return v == null ? null : pct1(v); });
+text('tTarget', 'snapshot', () => { const v = cell('kpi', 'vol_forecast', 'ref'); return v == null ? null : pct1(v); });
+text('tWarn', 'warn_count', (v) => (v == null ? null : String(v)));
+text('vol', 'snapshot', () => { const v = cell('kpi', 'vol_forecast'); return v == null ? null : pct1(v); });
+text('volTarget', 'snapshot', () => { const v = cell('kpi', 'vol_forecast', 'ref'); return v == null ? null : pct1(v); });
+text('scaling', 'snapshot', () => { const v = cell('kpi', 'scaling'); return v == null ? null : v.toFixed(2) + '×'; });
+text('dd', 'snapshot', () => { const v = cell('kpi', 'drawdown'); return v == null ? null : pct1(v); });
+text('ddLimit', 'snapshot', () => { const v = cell('kpi', 'drawdown', 'ref'); return v == null ? null : pct1(v); });
+text('ddUsed', 'snapshot', () => { const v = cell('limit', 'Drawdown'); return v == null ? null : v + '%'; });
+text('var', 'snapshot', () => { const v = cell('kpi', 'var95'); return v == null ? null : usd(v); });
+text('varLimit', 'snapshot', () => { const v = cell('kpi', 'var95', 'ref'); return v == null ? null : usd(v); });
+text('varUsed', 'snapshot', () => { const v = cell('limit', 'VaR'); return v == null ? null : v + '%'; });
+text('sharpe', 'snapshot', () => { const v = cell('kpi', 'sharpe_oos'); return v == null ? null : v.toFixed(2); });
+text('nwt', 'snapshot', () => { const v = cell('kpi', 'nw_t'); return v == null ? null : v.toFixed(1); });
+text('combined', 'combined', (v) => (v == null ? null : (v > 0 ? '+' : '') + v.toFixed(2)));
+text('combinedWord', 'combined', (v) => (v == null ? null : v > 0.05 ? 'net long' : v < -0.05 ? 'net short' : 'flat'));
+
+// Gauge: forecast volatility as a share of target
+dash.draw('volGauge', (el) => {
+  const d = dash.data('snapshot'); settle(el, d);
+  const v = cell('kpi', 'vol_forecast'), t = cell('kpi', 'vol_forecast', 'ref');
+  if (v == null || !t) return failMsg(el, d, 'volatility');
+  const share = Math.max(0, Math.min(1, v / t));
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('viewBox', '0 0 160 92').attr('width', '100%').attr('height', 100)
+    .attr('role', 'img').attr('aria-label', `Gauge: forecast volatility ${pct1(v)}, ${Math.round(share * 100)}% of the ${pct1(t)} target`);
+  const arc = 'M16 84 A64 64 0 0 1 144 84';
+  svg.append('path').attr('d', arc).attr('fill', 'none').attr('stroke-width', 14).attr('stroke-linecap', 'round').style('stroke', 'var(--color-border-line)');
+  svg.append('path').attr('d', arc).attr('fill', 'none').attr('stroke-width', 14).attr('stroke-linecap', 'round')
+    .attr('pathLength', 100).attr('stroke-dasharray', `${share * 100} 100`).style('stroke', dash.colors[0]);
+  svg.append('text').attr('x', 80).attr('y', 74).attr('text-anchor', 'middle').attr('font-size', 20).style('fill', 'var(--color-fg)').text(Math.round(share * 100) + '% of target');
+});
+
+// Sparklines with a tooltip
+function spark(el, key, opts) {
+  const d = dash.data('series'); settle(el, d);
+  if (d.status !== 'ok' || !d.data.length) return failMsg(el, d, 'the series');
+  const rows = d.data.map((r) => ({ date: parseDay(r.date), v: +r[key] }));
+  const w = Math.max(120, el.clientWidth), h = 64, p = 4;
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('aria-label', opts.label);
+  const x = d3.scaleLinear([0, rows.length - 1], [p, w - p]);
+  let lo = d3.min(rows, (r) => r.v), hi = d3.max(rows, (r) => r.v);
+  if (opts.ref != null) { lo = Math.min(lo, opts.ref); hi = Math.max(hi, opts.ref); }
+  if (opts.zeroTop) hi = 0;
+  const y = d3.scaleLinear([lo, hi], [h - p, p]).nice();
+  const col = opts.color || dash.colors[0];
+  if (opts.bars) {
+    const step = Math.max(1, Math.ceil(rows.length / 12));
+    const pts = rows.map((r, i) => ({ ...r, i })).filter((r) => (rows.length - 1 - r.i) % step === 0);
+    const bw = Math.max(3, (w - 2 * p) / pts.length - 3);
+    const y0 = d3.scaleLinear([0, Math.max(hi, 0)], [h - p, p]);
+    svg.selectAll('rect').data(pts).join('rect').attr('x', (r) => x(r.i) - bw / 2).attr('width', bw)
+      .attr('y', (r) => y0(Math.max(0, r.v))).attr('height', (r) => Math.abs(y0(r.v) - y0(0))).style('fill', col)
+      .style('opacity', (r, i) => (i === pts.length - 1 ? 1 : 0.45));
+  } else {
+    if (opts.area) svg.append('path').datum(rows).attr('d', d3.area().x((r, i) => x(i)).y0(y(0)).y1((r) => y(r.v))).style('fill', col).style('opacity', 0.18);
+    svg.append('path').datum(rows).attr('d', d3.line().x((r, i) => x(i)).y((r) => y(r.v))).attr('fill', 'none').attr('stroke-width', 2).style('stroke', col);
+    svg.append('circle').attr('cx', x(rows.length - 1)).attr('cy', y(rows[rows.length - 1].v)).attr('r', 3).style('fill', col);
+  }
+  if (opts.ref != null) svg.append('line').attr('x1', p).attr('x2', w - p).attr('y1', y(opts.ref)).attr('y2', y(opts.ref)).attr('stroke-dasharray', '4 4').style('stroke', 'var(--cds-chart-reference)');
+  const tip = document.createElement('div'); tip.className = 'atl-tip'; tip.hidden = true; el.append(tip);
+  const dot = svg.append('circle').attr('r', 3.5).style('fill', 'var(--color-fg)').style('display', 'none');
+  svg.append('rect').attr('width', w).attr('height', h).style('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const i = Math.max(0, Math.min(rows.length - 1, Math.round(x.invert(d3.pointer(ev)[0])))), r = rows[i];
+      dot.attr('cx', x(i)).attr('cy', opts.bars ? y(r.v) : y(r.v)).style('display', null);
+      tip.replaceChildren(); const s = document.createElement('span'); s.textContent = fmtDay(r.date) + '  ';
+      tip.append(s, document.createTextNode(opts.fmt(r.v))); tip.hidden = false;
+      tip.style.left = Math.min(w - tip.offsetWidth, Math.max(0, x(i) - tip.offsetWidth / 2)) + 'px'; tip.style.top = '-30px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; dot.style('display', 'none'); });
+}
+dash.draw('volSpark', (el) => spark(el, 'vol_forecast_pct', { label: 'Forecast volatility over the last 90 sessions, with the target dashed', ref: cell('kpi', 'vol_forecast', 'ref'), fmt: pct1 }));
+dash.draw('ddSpark', (el) => spark(el, 'drawdown_pct', { label: 'Drawdown from peak over the last 90 sessions', area: true, zeroTop: true, color: 'var(--color-warn)', fmt: pct1 }));
+dash.draw('varSpark', (el) => spark(el, 'var95_usd', { label: '1-day VaR over the last 90 sessions, with the limit dashed', ref: cell('kpi', 'var95', 'ref'), fmt: usd }));
+dash.draw('sharpeBars', (el) => spark(el, 'sharpe_1y', { label: 'Rolling 1-year Sharpe, sampled across the last 90 sessions', bars: true, fmt: (v) => v.toFixed(2) }));
+
+// Legends drawn from rows
+function legend(el, panel, colorOf, fmt) {
+  const d = dash.data('snapshot'); const rows = rowsOf(panel);
+  if (!rows) return failMsg(el, d, 'this panel');
+  el.replaceChildren(...rows.map((r, i) => {
+    const li = document.createElement('li');
+    const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = colorOf(r, i);
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.item;
+    const b = document.createElement('b'); b.textContent = fmt(r);
+    b.dataset.source = 'snapshot'; b.dataset.field = 'value'; b.dataset.where = 'panel=' + panel + '&item=' + encodeURIComponent(r.item).replace(/%20/g, ' ');
+    li.append(sw, nm, b); return li;
+  }));
+}
+const regimeColor = (r, i) => (r.item === 'Stressed' ? 'var(--cds-chart-status-critical)' : dash.colors[i % dash.colors.length]);
+dash.draw('regimeBar', (el) => {
+  const d = dash.data('snapshot'); settle(el, d); const rows = rowsOf('regime');
+  if (!rows) return failMsg(el, d, 'regimes');
+  el.setAttribute('role', 'img');
+  el.setAttribute('aria-label', 'Regime probabilities: ' + rows.map((r) => r.item + ' ' + Math.round(+r.value) + '%').join(', '));
+  el.replaceChildren(...rows.map((r, i) => { const s = document.createElement('div'); s.style.width = +r.value + '%'; s.style.background = regimeColor(r, i); return s; }));
+});
+dash.draw('regimeList', (el) => legend(el, 'regime', regimeColor, (r) => Math.round(+r.value) + '%'));
+
+dash.draw('donut', (el) => {
+  const d = dash.data('snapshot'); settle(el, d); const rows = rowsOf('budget');
+  if (!rows) return failMsg(el, d, 'the budget');
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('viewBox', '-70 -70 140 140').attr('width', 140).attr('height', 140)
+    .attr('role', 'img').attr('aria-label', 'Risk budget: ' + rows.map((r) => r.item + ' ' + Math.round(+r.value) + '%').join(', '));
+  const arcs = d3.pie().sort(null).value((r) => +r.value)(rows);
+  svg.selectAll('path').data(arcs).join('path').attr('d', d3.arc().innerRadius(40).outerRadius(64).padAngle(0.02)).style('fill', (a, i) => dash.colors[i % dash.colors.length]);
+  const lead = rows.reduce((a, b) => (+b.value > +a.value ? b : a));
+  svg.append('text').attr('text-anchor', 'middle').attr('y', -2).attr('font-size', 10).style('fill', 'var(--color-fg-muted)').text('Largest');
+  svg.append('text').attr('text-anchor', 'middle').attr('y', 13).attr('font-size', 12).style('fill', 'var(--color-fg)').text(lead.item);
+});
+dash.draw('budgetList', (el) => legend(el, 'budget', (r, i) => dash.colors[i % dash.colors.length], (r) => Math.round(+r.value) + '%'));
+
+dash.draw('signalMarker', (el) => {
+  const d = dash.data('combined'); el.replaceChildren();
+  if (d.status !== 'ok' || d.data == null) return;
+  const i = document.createElement('i'); i.style.left = ((Math.max(-1, Math.min(1, d.data)) + 1) / 2 * 100) + '%'; el.append(i);
+  el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Combined signal at ' + d.data.toFixed(2) + ' on a scale from -1 short to +1 long');
+});
+dash.draw('signalList', (el) => legend(el, 'signal', (r, i) => dash.colors[i % dash.colors.length],
+  (r) => ((+r.value > 0 ? '+' : '') + (+r.value)) + ' × ' + Math.round(+r.ref * 100) + '%'));
+
+dash.draw('corr', (el) => {
+  const d = dash.data('snapshot'); settle(el, d); const rows = rowsOf('corr');
+  if (!rows) return failMsg(el, d, 'correlations');
+  const names = [...new Set(rows.map((r) => r.item))];
+  const kids = [document.createElement('span')];
+  names.forEach((n) => { const h = document.createElement('span'); h.className = 'h'; h.textContent = n; kids.push(h); });
+  names.forEach((a) => {
+    const r0 = document.createElement('span'); r0.className = 'r'; r0.textContent = a; kids.push(r0);
+    names.forEach((b) => {
+      const r = rows.find((x) => x.item === a && x.item2 === b); const v = r ? +r.value : null;
+      const c = document.createElement('span'); c.className = 'c'; c.textContent = v == null ? '—' : v.toFixed(2);
+      if (v != null) {
+        const base = a === b ? 'var(--color-border-line)' : v >= 0 ? dash.colors[0] : 'var(--color-warn)';
+        const k = a === b ? 100 : Math.round(15 + 70 * Math.min(1, Math.abs(v) / 0.5));
+        c.style.background = `color-mix(in srgb, ${base} ${k}%, var(--color-panel))`;
+        c.style.color = a !== b && k > 55 ? 'var(--color-bg)' : 'var(--color-fg)';
+      }
+      kids.push(c);
+    });
+  });
+  el.replaceChildren(...kids);
+});
+
+dash.draw('tyChart', (el) => {
+  const d = dash.data('bbg'); settle(el, d);
+  if (d.status !== 'ok' || !d.data.length) return failMsg(el, d, 'market data');
+  const rows = d.data.filter((r) => r.IDENTIFIER === 'TY1 Comdty').map((r) => ({ date: parseDay(r.DATE), v: +r.PX_LAST })).sort((a, b) => a.date - b.date);
+  if (!rows.length) return failMsg(el, d, 'TY1 prices');
+  const w = Math.max(240, el.clientWidth), h = 180, m = { t: 8, r: 12, b: 22, l: 44 };
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img')
+    .attr('aria-label', `TY1 last price from ${fmtDay(rows[0].date)} to ${fmtDay(rows[rows.length - 1].date)}, ending at ${rows[rows.length - 1].v.toFixed(3)}`);
+  const x = d3.scaleUtc(d3.extent(rows, (r) => r.date), [m.l, w - m.r]);
+  const y = d3.scaleLinear(d3.extent(rows, (r) => r.v), [h - m.b, m.t]).nice();
+  svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(w / 110))).tickFormat(d3.utcFormat('%b %y')));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4));
+  svg.append('path').datum(rows).attr('d', d3.line().x((r) => x(r.date)).y((r) => y(r.v))).attr('fill', 'none').attr('stroke-width', 1.5).style('stroke', dash.colors[0]);
+  const tip = document.createElement('div'); tip.className = 'atl-tip'; tip.hidden = true; el.append(tip);
+  const dot = svg.append('circle').attr('r', 3.5).style('fill', 'var(--color-fg)').style('display', 'none');
+  const bis = d3.bisector((r) => r.date).center;
+  svg.append('rect').attr('x', m.l).attr('width', w - m.l - m.r).attr('height', h).style('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const r = rows[bis(rows, x.invert(d3.pointer(ev)[0]))];
+      dot.attr('cx', x(r.date)).attr('cy', y(r.v)).style('display', null);
+      tip.replaceChildren(); const s = document.createElement('span'); s.textContent = fmtDay(r.date) + '  ';
+      tip.append(s, document.createTextNode(r.v.toFixed(3))); tip.hidden = false;
+      tip.style.left = Math.min(w - tip.offsetWidth, Math.max(0, x(r.date) - tip.offsetWidth / 2)) + 'px'; tip.style.top = '0px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; dot.style('display', 'none'); });
+});
+
+text('pubAsof', 'public', (rows) => rows.length ? fmtDay(parseDay(d3.max(rows, (r) => r.date))) : null);
+dash.draw('swUS', (el) => { el.style.background = dash.colors[0]; });
+dash.draw('swAU', (el) => { el.style.background = dash.colors[1]; });
+
+dash.draw('yieldChart', (el) => {
+  const d = dash.data('public'); settle(el, d);
+  if (d.status !== 'ok' || !d.data.length) return failMsg(el, d, 'public data');
+  const pick = (id) => d.data.filter((r) => r.series_id === id).map((r) => ({ date: parseDay(r.date), v: +r.value })).sort((a, b) => a.date - b.date);
+  const lines = [{ id: 'DGS10', name: 'US 10y', rows: pick('DGS10'), col: dash.colors[0] }, { id: 'FCMYGBAG10D', name: 'AU 10y', rows: pick('FCMYGBAG10D'), col: dash.colors[1] }].filter((l) => l.rows.length);
+  if (!lines.length) return failMsg(el, d, '10-year yields');
+  const all = lines.flatMap((l) => l.rows);
+  const w = Math.max(240, el.clientWidth), h = 180, m = { t: 8, r: 12, b: 22, l: 40 };
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img')
+    .attr('aria-label', 'US and Australian 10-year government bond yields, ' + lines.map((l) => `${l.name} latest ${l.rows[l.rows.length - 1].v.toFixed(2)}%`).join(', '));
+  const x = d3.scaleUtc(d3.extent(all, (r) => r.date), [m.l, w - m.r]);
+  const y = d3.scaleLinear(d3.extent(all, (r) => r.v), [h - m.b, m.t]).nice();
+  svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(w / 110))).tickFormat(d3.utcFormat('%b %y')));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => v + '%'));
+  lines.forEach((l) => svg.append('path').datum(l.rows).attr('d', d3.line().x((r) => x(r.date)).y((r) => y(r.v))).attr('fill', 'none').attr('stroke-width', 1.5).style('stroke', l.col));
+  const tip = document.createElement('div'); tip.className = 'atl-tip'; tip.hidden = true; el.append(tip);
+  const bis = d3.bisector((r) => r.date).center;
+  svg.append('rect').attr('x', m.l).attr('width', w - m.l - m.r).attr('height', h).style('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const t = x.invert(d3.pointer(ev)[0]);
+      tip.replaceChildren(); const s = document.createElement('span'); s.textContent = fmtDay(t) + '  '; tip.append(s);
+      lines.forEach((l) => { const r = l.rows[bis(l.rows, t)]; tip.append(document.createTextNode(`${l.name} ${r.v.toFixed(2)}%  `)); });
+      tip.hidden = false;
+      tip.style.left = Math.min(w - tip.offsetWidth, Math.max(0, x(t) - tip.offsetWidth / 2)) + 'px'; tip.style.top = '0px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+});
+
+dash.draw('publicRows', (tb) => {
+  const d = dash.data('public_latest'); tb.replaceChildren();
+  if (d.status !== 'ok' || !d.data) {
+    if (d.status === 'error') { const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 7; td.className = 'atl-fail'; td.textContent = 'Could not load public data.'; }
+    return;
+  }
+  d.data.forEach((r) => {
+    const tr = tb.insertRow(), dp = r.unit === 'index' && r.series_id === 'NFCI' ? 3 : 2;
+    [[r.name], [r.series_id], [r.source], [r.date], [r.value.toFixed(dp), 1],
+     [r.chg_1w == null ? '—' : (r.chg_1w > 0 ? '+' : '') + r.chg_1w.toFixed(dp), 1], [r.unit]].forEach(([t, n]) => {
+      const td = tr.insertCell(); td.textContent = t; if (n) td.className = 'n';
+    });
+  });
+});
+
+dash.draw('latestRows', (tb) => {
+  const d = dash.data('latest'); tb.replaceChildren();
+  if (d.status !== 'ok' || !d.data) {
+    if (d.status === 'error') { const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 9; td.className = 'atl-fail'; td.textContent = 'Could not load market data.'; }
+    return;
+  }
+  const f = (v, dp) => (v == null || isNaN(v) ? '—' : v.toFixed(dp));
+  d.data.forEach((r) => {
+    const dp = r.FUT_CUR_GEN_TICKER ? 3 : 4, tr = tb.insertRow();
+    [[r.IDENTIFIER], [r.DATE], [f(r.PX_OPEN, dp), 1], [f(r.PX_HIGH, dp), 1], [f(r.PX_LOW, dp), 1], [f(r.PX_LAST, dp), 1],
+     [(r.CHG > 0 ? '+' : '') + f(r.CHG, dp), 1], [r.FUT_CUR_GEN_TICKER || '—'], [String(r.RC), 1]].forEach(([t, n]) => {
+      const td = tr.insertCell(); td.textContent = t; if (n) td.className = 'n';
+    });
+  });
+});
+
+dash.draw('limits', (el) => {
+  const d = dash.data('snapshot'); settle(el, d); const rows = rowsOf('limit');
+  if (!rows) return failMsg(el, d, 'limits');
+  el.replaceChildren(...rows.map((r) => {
+    const v = +r.value, col = v > WARN ? 'var(--color-warn)' : dash.colors[0];
+    const box = document.createElement('div'); box.className = 'atl-lim';
+    const t = document.createElement('div'); t.className = 't';
+    const n = document.createElement('span'); n.textContent = r.item;
+    const b = document.createElement('b'); b.textContent = v + '%'; b.style.color = col;
+    b.dataset.source = 'snapshot'; b.dataset.field = 'value'; b.dataset.where = 'panel=limit&item=' + r.item;
+    t.append(n, b);
+    const bar = document.createElement('div'); bar.className = 'bar';
+    const f = document.createElement('div'); f.style.width = Math.min(100, v) + '%'; f.style.background = col; bar.append(f);
+    box.append(t, bar); return box;
+  }));
+});
+</script>
+<script>dash.start();</script>
+</body>
+</html>
