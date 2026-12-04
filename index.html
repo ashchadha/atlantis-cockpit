@@ -90,6 +90,17 @@ span.dash-skeleton,b.dash-skeleton{display:inline-block;min-width:3em;min-height
 .atl-table th,.atl-table td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:left;white-space:nowrap}
 .atl-table th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
 .atl-table .n{text-align:right}
+.atl-regs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-height:150px}
+.atl-regs li{display:flex;flex-direction:column;gap:2px}
+.atl-regs .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:var(--cds-font-size-body)}
+.atl-regs .pill{padding:2px 10px;border:1px solid var(--color-border-line);border-radius:999px;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);white-space:nowrap}
+.atl-regs .sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.atl-strip{position:relative;min-height:100px}
+.atl-strip text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.atl-strip .domain,.atl-strip .tick line{stroke:var(--cds-chart-axis)}
+.atl-rules{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.atl-rules summary{cursor:pointer;color:var(--color-fg)}
+.atl-rules ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 .atl-fail{font-size:var(--cds-font-size-caption);color:var(--color-bad)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -175,10 +186,19 @@ span.dash-skeleton,b.dash-skeleton{display:inline-block;min-width:3em;min-height
 
   <div class="atl-grid atl-g3">
     <section class="atl-card" id="regimes">
-      <h2>Regime probabilities (next month)</h2>
-      <div class="atl-stack dash-skeleton" data-draw="regimeBar" data-source="snapshot"></div>
-      <ul class="atl-legend" data-draw="regimeList" data-source="snapshot"></ul>
-      <span class="atl-note">Model to be confirmed in the v3 regime design.</span>
+      <h2>Current regimes</h2>
+      <ul class="atl-regs dash-skeleton" data-draw="regList" data-source="public"></ul>
+      <div class="atl-strip dash-skeleton" data-draw="regStrip" data-source="public"></div>
+      <span class="atl-note">Rules-based labels from public data (FRED, RBA, New York Fed r*), updated each morning. They classify today's state: not a forecast, not a model output, not a test result. Regime probabilities wait for the v3 model.</span>
+      <details class="atl-rules">
+        <summary>How each regime is decided</summary>
+        <ul>
+          <li><b>US policy:</b> restrictive if financial conditions (NFCI) are tighter than their 5-year average and fed funds is above the neutral rate (New York Fed r* + 2%); accommodative if both are the other way; otherwise mixed.</li>
+          <li><b>AU policy:</b> cash rate against the neutral rate only, as there is no free Australian financial conditions index. The 3.5% neutral rate is a placeholder until it is nominated.</li>
+          <li><b>10-year yield trend:</b> rising if the 50-day average is above the 100-day, which is above the 200-day; falling if the reverse; otherwise sideways.</li>
+          <li>The past r* values are today's estimates, which the New York Fed revises, so the history strip carries some hindsight. Today's label does not.</li>
+        </ul>
+      </details>
     </section>
     <section class="atl-card" id="budget">
       <h2>Strategy risk budget</h2>
@@ -284,7 +304,7 @@ dash.calc('public_latest', {
   inputs: ['public'],
   fn: (pub) => {
     const out = [];
-    for (const [id, rows] of d3.group(pub, (r) => r.series_id)) {
+    for (const [id, rows] of d3.group(pub.filter((r) => r.source !== 'Rule'), (r) => r.series_id)) {
       const s = rows.slice().sort((a, b) => (a.date < b.date ? -1 : 1)), a = s[s.length - 1];
       const wk = new Date(Date.parse(a.date) - 7 * 864e5).toISOString().slice(0, 10);
       const p = s.filter((r) => r.date <= wk).pop();
@@ -408,6 +428,72 @@ function legend(el, panel, colorOf, fmt) {
     li.append(sw, nm, b); return li;
   }));
 }
+const REGS = [
+  { id: 'REG_US_POLICY', short: 'US policy', name: 'US monetary policy', words: { '1': 'Restrictive', '0': 'Mixed', '-1': 'Accommodative' } },
+  { id: 'REG_AU_POLICY', short: 'AU policy', name: 'AU monetary policy', words: { '1': 'Restrictive', '0': 'At neutral', '-1': 'Accommodative' } },
+  { id: 'REG_US10_TREND', short: 'US 10y', name: 'US 10-year yield', words: { '1': 'Rising', '0': 'Sideways', '-1': 'Falling' } },
+  { id: 'REG_AU10_TREND', short: 'AU 10y', name: 'AU 10-year yield', words: { '1': 'Rising', '0': 'Sideways', '-1': 'Falling' } }
+];
+const regColor = (c) => (c > 0 ? 'var(--series-1)' : c < 0 ? 'var(--series-2)' : 'var(--color-border-line)');
+function seriesOf(rows, id) { return rows.filter((r) => r.series_id === id).sort((a, b) => (a.date < b.date ? -1 : 1)); }
+function lastOf(rows, id) { const s = seriesOf(rows, id); return s.length ? s[s.length - 1] : null; }
+function regDetail(rows, id) {
+  const v = (sid, dp) => { const r = lastOf(rows, sid); return r ? (+r.value).toFixed(dp) : '—'; };
+  if (id === 'REG_US_POLICY') return `NFCI ${v('NFCI', 3)} vs 5-yr avg ${v('NFCI_5Y_AVG', 3)} · fed funds ${v('DFF', 2)}% vs neutral ${v('US_NEUTRAL_NOM', 2)}%`;
+  if (id === 'REG_AU_POLICY') return `Cash rate ${v('FIRMMCRTD', 2)}% vs neutral ${v('AU_NEUTRAL_NOM', 2)}% (placeholder)`;
+  if (id === 'REG_US10_TREND') return `50 / 100 / 200-day averages of DGS10, now ${v('DGS10', 2)}%`;
+  return `50 / 100 / 200-day averages of the RBA 10-year yield, now ${v('FCMYGBAG10D', 2)}%`;
+}
+dash.draw('regList', (el) => {
+  const d = dash.data('public'); settle(el, d);
+  if (d.status !== 'ok') return failMsg(el, d, 'regimes');
+  el.replaceChildren(...REGS.map((g) => {
+    const r = lastOf(d.data, g.id);
+    const li = document.createElement('li');
+    const top = document.createElement('div'); top.className = 'top';
+    const n = document.createElement('span'); n.textContent = g.name;
+    const pill = document.createElement('span'); pill.className = 'pill';
+    if (r) {
+      const c = +r.value; pill.textContent = g.words[String(c)] || '—';
+      pill.style.background = `color-mix(in srgb, ${regColor(c)} 22%, var(--color-panel))`;
+      pill.style.borderColor = regColor(c);
+    } else pill.textContent = 'No data yet';
+    top.append(n, pill);
+    const sub = document.createElement('span'); sub.className = 'sub';
+    sub.textContent = r ? regDetail(d.data, g.id) + ' · ' + fmtDay(parseDay(r.date)) : 'Waits for the next morning refresh';
+    li.append(top, sub); return li;
+  }));
+});
+dash.draw('regStrip', (el) => {
+  const d = dash.data('public'); settle(el, d);
+  if (d.status !== 'ok') return failMsg(el, d, 'regime history');
+  const lines = REGS.map((g) => ({ ...g, rows: seriesOf(d.data, g.id).map((r) => ({ date: parseDay(r.date), c: +r.value })) })).filter((g) => g.rows.length);
+  el.replaceChildren();
+  if (!lines.length) { el.textContent = 'History appears after the next morning refresh.'; return; }
+  const all = lines.flatMap((g) => g.rows);
+  const w = Math.max(240, el.clientWidth), rowH = 14, gap = 6, m = { t: 4, r: 4, b: 20, l: 48 };
+  const h = m.t + lines.length * (rowH + gap) + m.b;
+  const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img')
+    .attr('aria-label', 'Regime history over the last two years, one row each: ' + lines.map((g) => g.name).join(', '));
+  const x = d3.scaleUtc(d3.extent(all, (r) => r.date), [m.l, w - m.r]);
+  lines.forEach((g, i) => {
+    const y = m.t + i * (rowH + gap);
+    const segs = g.rows.map((r, j) => { const nx = g.rows[j + 1] ? g.rows[j + 1].date : r.date; return { x0: x(r.date), x1: Math.max(x(nx), x(r.date) + 1), c: r.c }; });
+    svg.append('text').attr('x', 0).attr('y', y + rowH - 3).style('font-size', '11px').style('fill', 'var(--color-fg-muted)').text(g.short);
+    svg.append('g').selectAll('rect').data(segs).join('rect').attr('x', (s) => s.x0).attr('y', y).attr('width', (s) => s.x1 - s.x0).attr('height', rowH).style('fill', (s) => regColor(s.c));
+  });
+  svg.append('g').attr('transform', `translate(0,${h - m.b + 2})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(w / 110))).tickFormat(d3.utcFormat('%b %y')).tickSize(3));
+  const tip = document.createElement('div'); tip.className = 'atl-tip'; tip.hidden = true; el.append(tip);
+  svg.append('rect').attr('width', w).attr('height', h - m.b).style('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [px, py] = d3.pointer(ev), i = Math.min(lines.length - 1, Math.max(0, Math.floor((py - m.t) / (rowH + gap))));
+      const g = lines[i], t = x.invert(px), k = d3.bisector((r) => r.date).right(g.rows, t) - 1, r = g.rows[Math.max(0, k)];
+      tip.replaceChildren(); const s = document.createElement('span'); s.textContent = fmtDay(r.date) + '  ';
+      tip.append(s, document.createTextNode(`${g.name}: ${g.words[String(r.c)]}`)); tip.hidden = false;
+      tip.style.left = Math.min(w - tip.offsetWidth, Math.max(0, px - tip.offsetWidth / 2)) + 'px'; tip.style.top = (m.t + i * (rowH + gap) - 30) + 'px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+});
 const regimeColor = (r, i) => (r.item === 'Stressed' ? 'var(--cds-chart-status-critical)' : dash.colors[i % dash.colors.length]);
 dash.draw('regimeBar', (el) => {
   const d = dash.data('snapshot'); settle(el, d); const rows = rowsOf('regime');
