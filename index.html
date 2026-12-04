@@ -471,7 +471,7 @@ dash.draw('regStrip', (el) => {
   el.replaceChildren();
   if (!lines.length) { el.textContent = 'History appears after the next morning refresh.'; return; }
   const all = lines.flatMap((g) => g.rows);
-  const w = Math.max(240, el.clientWidth), rowH = 14, gap = 6, m = { t: 4, r: 4, b: 20, l: 48 };
+  const w = Math.max(240, el.clientWidth), rowH = 14, gap = 6, m = { t: 4, r: 4, b: 20, l: 62 };
   const h = m.t + lines.length * (rowH + gap) + m.b;
   const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img')
     .attr('aria-label', 'Regime history over the last two years, one row each: ' + lines.map((g) => g.name).join(', '));
