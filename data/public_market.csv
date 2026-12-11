@@ -1,6 +1,5 @@
 source,series_id,name,unit,frequency,date,value
-Rule,AU_NEUTRAL_NOM,AU nominal neutral rate (placeholder),%,Fixed,2026-12-09,3.5
-FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2024-12-10,1.41
+Rule,AU_NEUTRAL_NOM,AU nominal neutral rate (placeholder),%,Fixed,2026-12-10,3.5
 FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2024-12-11,1.42
 FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2024-12-12,1.44
 FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2024-12-13,1.42
@@ -497,7 +496,7 @@ FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2026-12-03,1.52
 FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2026-12-04,1.56
 FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2026-12-07,1.56
 FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2026-12-08,1.55
-FRED,DFF,US fed funds rate (effective),%,Daily,2024-12-10,4.58
+FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2026-12-09,1.57
 FRED,DFF,US fed funds rate (effective),%,Daily,2024-12-11,4.58
 FRED,DFF,US fed funds rate (effective),%,Daily,2024-12-12,4.58
 FRED,DFF,US fed funds rate (effective),%,Daily,2024-12-13,4.58
@@ -1226,7 +1225,7 @@ FRED,DFF,US fed funds rate (effective),%,Daily,2026-12-05,3.89
 FRED,DFF,US fed funds rate (effective),%,Daily,2026-12-06,3.89
 FRED,DFF,US fed funds rate (effective),%,Daily,2026-12-07,3.89
 FRED,DFF,US fed funds rate (effective),%,Daily,2026-12-08,3.89
-FRED,DGS10,US 10-year Treasury yield,%,Daily,2024-12-10,4.22
+FRED,DFF,US fed funds rate (effective),%,Daily,2026-12-09,3.89
 FRED,DGS10,US 10-year Treasury yield,%,Daily,2024-12-11,4.26
 FRED,DGS10,US 10-year Treasury yield,%,Daily,2024-12-12,4.32
 FRED,DGS10,US 10-year Treasury yield,%,Daily,2024-12-13,4.4
@@ -1724,7 +1723,7 @@ FRED,DGS10,US 10-year Treasury yield,%,Daily,2026-12-03,5.08
 FRED,DGS10,US 10-year Treasury yield,%,Daily,2026-12-04,5.01
 FRED,DGS10,US 10-year Treasury yield,%,Daily,2026-12-07,5.01
 FRED,DGS10,US 10-year Treasury yield,%,Daily,2026-12-08,5.01
-FRED,DGS2,US 2-year Treasury yield,%,Daily,2024-12-10,4.15
+FRED,DGS10,US 10-year Treasury yield,%,Daily,2026-12-09,4.92
 FRED,DGS2,US 2-year Treasury yield,%,Daily,2024-12-11,4.15
 FRED,DGS2,US 2-year Treasury yield,%,Daily,2024-12-12,4.18
 FRED,DGS2,US 2-year Treasury yield,%,Daily,2024-12-13,4.25
@@ -2222,7 +2221,7 @@ FRED,DGS2,US 2-year Treasury yield,%,Daily,2026-12-03,4.86
 FRED,DGS2,US 2-year Treasury yield,%,Daily,2026-12-04,4.79
 FRED,DGS2,US 2-year Treasury yield,%,Daily,2026-12-07,4.79
 FRED,DGS2,US 2-year Treasury yield,%,Daily,2026-12-08,4.83
-RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2024-12-10,4.135
+FRED,DGS2,US 2-year Treasury yield,%,Daily,2026-12-09,4.78
 RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2024-12-11,4.184
 RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2024-12-12,4.263
 RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2024-12-13,4.289
@@ -2722,7 +2721,11 @@ RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2026-11-27,4.838
 RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2026-11-30,4.852
 RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2026-12-01,4.861
 RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2026-12-02,4.917
-RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2024-12-10,3.734
+RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2026-12-03,4.903
+RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2026-12-04,4.887
+RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2026-12-07,4.868
+RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2026-12-08,4.788
+RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2026-12-09,4.762
 RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2024-12-11,3.755
 RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2024-12-12,3.861
 RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2024-12-13,3.872
@@ -3222,7 +3225,11 @@ RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2026-11-27,4.613
 RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2026-11-30,4.618
 RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2026-12-01,4.635
 RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2026-12-02,4.668
-RBA,FIRMMCRTD,AU cash rate target,%,Daily,2024-12-10,4.35
+RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2026-12-03,4.659
+RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2026-12-04,4.658
+RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2026-12-07,4.633
+RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2026-12-08,4.553
+RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2026-12-09,4.545
 RBA,FIRMMCRTD,AU cash rate target,%,Daily,2024-12-11,4.35
 RBA,FIRMMCRTD,AU cash rate target,%,Daily,2024-12-12,4.35
 RBA,FIRMMCRTD,AU cash rate target,%,Daily,2024-12-13,4.35
@@ -3729,6 +3736,7 @@ RBA,FIRMMCRTD,AU cash rate target,%,Daily,2026-12-04,4.85
 RBA,FIRMMCRTD,AU cash rate target,%,Daily,2026-12-07,4.85
 RBA,FIRMMCRTD,AU cash rate target,%,Daily,2026-12-08,4.85
 RBA,FIRMMCRTD,AU cash rate target,%,Daily,2026-12-09,4.85
+RBA,FIRMMCRTD,AU cash rate target,%,Daily,2026-12-10,4.85
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2024-12-13,-0.48
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2024-12-20,-0.482
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2024-12-27,-0.485
@@ -3937,7 +3945,6 @@ Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-11-13,-0.3919
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-11-20,-0.3914
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-11-27,-0.3909
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-12-04,-0.3905
-Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2024-12-10,0
 Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2024-12-11,0
 Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2024-12-12,0
 Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2024-12-13,0
@@ -4437,7 +4444,11 @@ Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2026-11-27,1
 Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2026-11-30,1
 Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2026-12-01,1
 Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2026-12-02,1
-Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2024-12-10,1
+Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2026-12-03,1
+Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2026-12-04,1
+Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2026-12-07,1
+Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2026-12-08,0
+Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2026-12-09,0
 Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2024-12-11,1
 Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2024-12-12,1
 Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2024-12-13,1
@@ -4944,7 +4955,7 @@ Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2026-12-
 Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2026-12-07,1
 Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2026-12-08,1
 Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2026-12-09,1
-Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2024-12-10,0
+Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2026-12-10,1
 Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2024-12-11,0
 Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2024-12-12,0
 Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2024-12-13,0
@@ -5442,7 +5453,7 @@ Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2026-12-03,1
 Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2026-12-04,1
 Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2026-12-07,1
 Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2026-12-08,1
-Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2024-12-10,0
+Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2026-12-09,1
 Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2024-12-11,0
 Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2024-12-12,0
 Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2024-12-13,0
@@ -5940,7 +5951,7 @@ Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2026-12-03,0
 Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2026-12-04,0
 Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2026-12-07,0
 Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2026-12-08,0
-FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2024-12-10,0.07
+Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2026-12-09,0
 FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2024-12-11,0.11
 FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2024-12-12,0.14
 FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2024-12-13,0.15
@@ -6439,7 +6450,7 @@ FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2026-12-04,0.22
 FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2026-12-07,0.22
 FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2026-12-08,0.18
 FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2026-12-09,0.14
-Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2024-12-10,2.87
+FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2026-12-10,0.15
 Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2024-12-11,2.87
 Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2024-12-12,2.87
 Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2024-12-13,2.87
@@ -6937,7 +6948,7 @@ Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2026-12-03,3.0
 Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2026-12-04,3.009
 Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2026-12-07,3.009
 Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2026-12-08,3.009
-FRED,VIXCLS,VIX,index,Daily,2024-12-10,14.18
+Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2026-12-09,3.009
 FRED,VIXCLS,VIX,index,Daily,2024-12-11,13.58
 FRED,VIXCLS,VIX,index,Daily,2024-12-12,13.92
 FRED,VIXCLS,VIX,index,Daily,2024-12-13,13.81
@@ -7452,3 +7463,4 @@ FRED,VIXCLS,VIX,index,Daily,2026-12-03,18.46
 FRED,VIXCLS,VIX,index,Daily,2026-12-04,21.67
 FRED,VIXCLS,VIX,index,Daily,2026-12-07,23.26
 FRED,VIXCLS,VIX,index,Daily,2026-12-08,21.83
+FRED,VIXCLS,VIX,index,Daily,2026-12-09,20.73
