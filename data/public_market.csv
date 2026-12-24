@@ -1,6 +1,5 @@
 source,series_id,name,unit,frequency,date,value
-Rule,AU_NEUTRAL_NOM,AU nominal neutral rate (placeholder),%,Fixed,2026-12-22,3.5
-FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2024-12-23,1.42
+Rule,AU_NEUTRAL_NOM,AU nominal neutral rate (placeholder),%,Fixed,2026-12-23,3.5
 FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2024-12-24,1.39
 FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2024-12-26,1.4
 FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2024-12-27,1.4
@@ -497,7 +496,7 @@ FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2026-12-16,1.65
 FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2026-12-17,1.59
 FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2026-12-18,1.57
 FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2026-12-21,1.56
-FRED,DFF,US fed funds rate (effective),%,Daily,2024-12-23,4.33
+FRED,BAA10Y,Baa corporate minus 10y Treasury,% points,Daily,2026-12-22,1.58
 FRED,DFF,US fed funds rate (effective),%,Daily,2024-12-24,4.33
 FRED,DFF,US fed funds rate (effective),%,Daily,2024-12-25,4.33
 FRED,DFF,US fed funds rate (effective),%,Daily,2024-12-26,4.33
@@ -1226,7 +1225,7 @@ FRED,DFF,US fed funds rate (effective),%,Daily,2026-12-18,4.14
 FRED,DFF,US fed funds rate (effective),%,Daily,2026-12-19,4.14
 FRED,DFF,US fed funds rate (effective),%,Daily,2026-12-20,4.14
 FRED,DFF,US fed funds rate (effective),%,Daily,2026-12-21,4.14
-FRED,DGS10,US 10-year Treasury yield,%,Daily,2024-12-23,4.59
+FRED,DFF,US fed funds rate (effective),%,Daily,2026-12-22,4.14
 FRED,DGS10,US 10-year Treasury yield,%,Daily,2024-12-24,4.59
 FRED,DGS10,US 10-year Treasury yield,%,Daily,2024-12-26,4.58
 FRED,DGS10,US 10-year Treasury yield,%,Daily,2024-12-27,4.62
@@ -1724,7 +1723,7 @@ FRED,DGS10,US 10-year Treasury yield,%,Daily,2026-12-16,4.9
 FRED,DGS10,US 10-year Treasury yield,%,Daily,2026-12-17,4.99
 FRED,DGS10,US 10-year Treasury yield,%,Daily,2026-12-18,4.98
 FRED,DGS10,US 10-year Treasury yield,%,Daily,2026-12-21,5.02
-FRED,DGS2,US 2-year Treasury yield,%,Daily,2024-12-23,4.3
+FRED,DGS10,US 10-year Treasury yield,%,Daily,2026-12-22,5.02
 FRED,DGS2,US 2-year Treasury yield,%,Daily,2024-12-24,4.29
 FRED,DGS2,US 2-year Treasury yield,%,Daily,2024-12-26,4.3
 FRED,DGS2,US 2-year Treasury yield,%,Daily,2024-12-27,4.31
@@ -2222,7 +2221,7 @@ FRED,DGS2,US 2-year Treasury yield,%,Daily,2026-12-16,4.71
 FRED,DGS2,US 2-year Treasury yield,%,Daily,2026-12-17,4.81
 FRED,DGS2,US 2-year Treasury yield,%,Daily,2026-12-18,4.81
 FRED,DGS2,US 2-year Treasury yield,%,Daily,2026-12-21,4.86
-RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2024-12-23,4.405
+FRED,DGS2,US 2-year Treasury yield,%,Daily,2026-12-22,4.85
 RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2024-12-24,4.44
 RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2024-12-27,4.38
 RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2024-12-30,4.46
@@ -2723,7 +2722,6 @@ RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2026-12-11,4.692
 RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2026-12-14,4.669
 RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2026-12-15,4.668
 RBA,FCMYGBAG10D,AU 10-year government yield,%,Daily,2026-12-16,4.668
-RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2024-12-23,3.915
 RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2024-12-24,3.908
 RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2024-12-27,3.848
 RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2024-12-30,3.901
@@ -3224,7 +3222,6 @@ RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2026-12-11,4.512
 RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2026-12-14,4.483
 RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2026-12-15,4.461
 RBA,FCMYGBAG2D,AU 2-year government yield,%,Daily,2026-12-16,4.465
-RBA,FIRMMCRTD,AU cash rate target,%,Daily,2024-12-23,4.35
 RBA,FIRMMCRTD,AU cash rate target,%,Daily,2024-12-24,4.35
 RBA,FIRMMCRTD,AU cash rate target,%,Daily,2024-12-27,4.35
 RBA,FIRMMCRTD,AU cash rate target,%,Daily,2024-12-30,4.35
@@ -3731,6 +3728,7 @@ RBA,FIRMMCRTD,AU cash rate target,%,Daily,2026-12-17,4.85
 RBA,FIRMMCRTD,AU cash rate target,%,Daily,2026-12-18,4.85
 RBA,FIRMMCRTD,AU cash rate target,%,Daily,2026-12-21,4.85
 RBA,FIRMMCRTD,AU cash rate target,%,Daily,2026-12-22,4.85
+RBA,FIRMMCRTD,AU cash rate target,%,Daily,2026-12-23,4.85
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2024-12-27,-0.485
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-01-03,-0.49
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-01-10,-0.496
@@ -3764,10 +3762,10 @@ FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-07-18,-0.514
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-07-25,-0.518
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-08-01,-0.521
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-08-08,-0.522
-FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-08-15,-0.525
+FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-08-15,-0.524
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-08-22,-0.526
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-08-29,-0.526
-FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-09-05,-0.527
+FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-09-05,-0.526
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-09-12,-0.527
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-09-19,-0.526
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2025-09-26,-0.525
@@ -3792,7 +3790,7 @@ FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-01-30,-0.564
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-02-06,-0.556
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-02-13,-0.543
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-02-20,-0.526
-FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-02-27,-0.508
+FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-02-27,-0.507
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-03-06,-0.489
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-03-13,-0.473
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-03-20,-0.464
@@ -3821,7 +3819,7 @@ FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-08-21,-0.545
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-08-28,-0.543
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-09-04,-0.538
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-09-11,-0.531
-FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-09-18,-0.521
+FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-09-18,-0.52
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-09-25,-0.508
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-10-02,-0.495
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-10-09,-0.483
@@ -3834,89 +3832,90 @@ FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-11-20,-0.427
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-11-27,-0.426
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-12-04,-0.429
 FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-12-11,-0.433
+FRED,NFCI,Chicago Fed financial conditions (NFCI),index,Weekly,2026-12-18,-0.438
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2024-12-27,-0.3908
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-01-03,-0.3905
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-01-03,-0.3904
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-01-10,-0.39
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-01-17,-0.3896
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-01-17,-0.3895
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-01-24,-0.3891
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-01-31,-0.3888
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-02-07,-0.3887
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-02-14,-0.389
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-02-21,-0.3898
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-02-21,-0.3897
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-02-28,-0.3911
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-03-07,-0.393
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-03-14,-0.3954
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-03-21,-0.3981
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-03-14,-0.3953
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-03-21,-0.398
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-03-28,-0.4008
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-04-04,-0.4035
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-04-04,-0.4034
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-04-11,-0.4058
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-04-18,-0.4079
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-04-25,-0.4097
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-04-25,-0.4096
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-05-02,-0.4111
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-05-09,-0.4123
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-05-09,-0.4122
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-05-16,-0.4131
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-05-23,-0.4139
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-05-30,-0.4145
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-06-06,-0.415
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-05-23,-0.4138
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-05-30,-0.4144
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-06-06,-0.4149
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-06-13,-0.4154
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-06-20,-0.4158
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-06-27,-0.4162
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-07-04,-0.4165
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-07-11,-0.4168
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-07-18,-0.417
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-07-25,-0.4172
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-06-27,-0.4161
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-07-04,-0.4164
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-07-11,-0.4167
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-07-18,-0.4169
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-07-25,-0.4171
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-08-01,-0.4173
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-08-08,-0.4174
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-08-15,-0.4175
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-08-08,-0.4173
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-08-15,-0.4174
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-08-22,-0.4175
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-08-29,-0.4176
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-09-05,-0.4177
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-09-12,-0.4178
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-09-19,-0.418
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-09-19,-0.4179
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-09-26,-0.4181
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-10-03,-0.4183
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-10-10,-0.4184
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-10-17,-0.4185
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-10-03,-0.4182
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-10-10,-0.4183
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-10-17,-0.4184
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-10-24,-0.4185
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-10-31,-0.4185
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-11-07,-0.4184
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-10-31,-0.4184
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-11-07,-0.4183
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-11-14,-0.4182
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-11-21,-0.418
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-11-21,-0.4179
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-11-28,-0.4177
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-12-05,-0.4174
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-12-12,-0.4171
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-12-19,-0.4168
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-12-26,-0.4166
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2025-12-26,-0.4165
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-01-02,-0.4163
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-01-09,-0.4161
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-01-16,-0.4159
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-01-09,-0.416
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-01-16,-0.4158
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-01-23,-0.4157
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-01-30,-0.4155
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-01-30,-0.4154
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-02-06,-0.4152
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-02-13,-0.4149
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-02-20,-0.4145
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-02-27,-0.4141
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-02-27,-0.414
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-03-06,-0.4135
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-03-13,-0.4129
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-03-20,-0.4122
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-03-13,-0.4128
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-03-20,-0.4121
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-03-27,-0.4114
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-04-03,-0.4107
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-04-03,-0.4106
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-04-10,-0.4099
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-04-17,-0.4092
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-04-24,-0.4085
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-05-01,-0.4078
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-05-08,-0.4071
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-05-15,-0.4064
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-04-17,-0.4091
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-04-24,-0.4084
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-05-01,-0.4077
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-05-08,-0.407
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-05-15,-0.4063
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-05-22,-0.4056
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-05-29,-0.4049
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-06-05,-0.4042
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-06-12,-0.4035
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-06-19,-0.4028
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-06-12,-0.4034
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-06-19,-0.4027
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-06-26,-0.4021
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-07-03,-0.4015
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-07-10,-0.4009
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-07-17,-0.4004
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-07-24,-0.4
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-07-24,-0.3999
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-07-31,-0.3995
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-08-07,-0.3991
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-08-14,-0.3987
@@ -3925,19 +3924,19 @@ Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-08-28,-0.3979
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-09-04,-0.3975
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-09-11,-0.397
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-09-18,-0.3965
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-09-25,-0.396
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-10-02,-0.3954
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-09-25,-0.3959
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-10-02,-0.3953
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-10-09,-0.3947
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-10-16,-0.3941
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-10-23,-0.3935
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-10-23,-0.3934
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-10-30,-0.3929
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-11-06,-0.3923
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-11-13,-0.3918
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-11-20,-0.3913
 Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-11-27,-0.3909
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-12-04,-0.3905
-Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-12-11,-0.3901
-Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2024-12-23,0
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-12-04,-0.3904
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-12-11,-0.39
+Rule,NFCI_5Y_AVG,"NFCI, 5-year average",index,Weekly,2026-12-18,-0.3896
 Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2024-12-24,0
 Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2024-12-27,0
 Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2024-12-30,0
@@ -4438,7 +4437,6 @@ Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2026-12-11,0
 Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2026-12-14,0
 Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2026-12-15,0
 Rule,REG_AU10_TREND,AU 10-year yield trend,code,Daily,2026-12-16,0
-Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2024-12-23,1
 Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2024-12-24,1
 Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2024-12-27,1
 Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2024-12-30,1
@@ -4945,7 +4943,7 @@ Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2026-12-
 Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2026-12-18,1
 Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2026-12-21,1
 Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2026-12-22,1
-Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2024-12-23,0
+Rule,REG_AU_POLICY,AU monetary policy regime (rate leg only),code,Daily,2026-12-23,1
 Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2024-12-24,0
 Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2024-12-26,0
 Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2024-12-27,0
@@ -5443,7 +5441,7 @@ Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2026-12-16,1
 Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2026-12-17,1
 Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2026-12-18,1
 Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2026-12-21,1
-Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2024-12-23,0
+Rule,REG_US10_TREND,US 10-year yield trend,code,Daily,2026-12-22,1
 Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2024-12-24,0
 Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2024-12-26,0
 Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2024-12-27,0
@@ -5941,7 +5939,7 @@ Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2026-12-16,0
 Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2026-12-17,0
 Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2026-12-18,0
 Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2026-12-21,0
-FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2024-12-23,0.29
+Rule,REG_US_POLICY,US monetary policy regime,code,Daily,2026-12-22,0
 FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2024-12-24,0.3
 FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2024-12-26,0.28
 FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2024-12-27,0.31
@@ -6440,7 +6438,7 @@ FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2026-12-17,0.18
 FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2026-12-18,0.17
 FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2026-12-21,0.16
 FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2026-12-22,0.17
-Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2024-12-23,2.962
+FRED,T10Y2Y,US 10y minus 2y,% points,Daily,2026-12-23,0.17
 Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2024-12-24,2.962
 Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2024-12-26,2.962
 Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2024-12-27,2.962
@@ -6938,7 +6936,7 @@ Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2026-12-16,3.0
 Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2026-12-17,3.094
 Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2026-12-18,3.094
 Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2026-12-21,3.094
-FRED,VIXCLS,VIX,index,Daily,2024-12-23,16.78
+Rule,US_NEUTRAL_NOM,US nominal neutral rate (HLW r* + 2%),%,Daily,2026-12-22,3.094
 FRED,VIXCLS,VIX,index,Daily,2024-12-24,14.27
 FRED,VIXCLS,VIX,index,Daily,2024-12-26,14.73
 FRED,VIXCLS,VIX,index,Daily,2024-12-27,15.95
@@ -7453,3 +7451,4 @@ FRED,VIXCLS,VIX,index,Daily,2026-12-16,23.77
 FRED,VIXCLS,VIX,index,Daily,2026-12-17,20.38
 FRED,VIXCLS,VIX,index,Daily,2026-12-18,17.39
 FRED,VIXCLS,VIX,index,Daily,2026-12-21,17.0
+FRED,VIXCLS,VIX,index,Daily,2026-12-22,17.35
